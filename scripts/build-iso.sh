@@ -21,11 +21,9 @@ cp -r /usr/share/archiso/configs/releng "$build"
 # 1. Our files go over the top of releng's.
 cp -a "$repo/profile/airootfs/." "$build/airootfs/"
 echo "$DCOS_HOSTNAME" > "$build/airootfs/etc/hostname"
-rm -f "$build/airootfs/etc/os-release"
-ln -s ../usr/lib/os-release "$build/airootfs/etc/os-release"
 
 # Fill in @DCOS_VERSION@ / @DCOS_CODENAME@ placeholders.
-for f in etc/motd etc/issue usr/lib/os-release; do
+for f in etc/motd etc/issue usr/lib/dcos/os-release; do
   sed -i -e "s/@DCOS_VERSION@/$DCOS_VERSION/g" \
          -e "s/@DCOS_CODENAME@/$DCOS_CODENAME/g" "$build/airootfs/$f"
 done
