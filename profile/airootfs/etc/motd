@@ -1,0 +1,12 @@
+
+  ____   ____ ___  ____
+ |  _ \ / ___/ _ \/ ___|
+ | | | | |  | | | \___ \
+ | |_| | |__| |_| |___) |
+ |____/ \____\___/|____/
+
+ Welcome to DCOS @DCOS_VERSION@ "@DCOS_CODENAME@" (live)
+
+ This is the Phase 1 build: a bootable DCOS terminal.
+ Type `dcos-info` to see system details.
+
