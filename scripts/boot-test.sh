@@ -13,10 +13,24 @@ accel=(-accel tcg)
 
 firmware=()
 if [[ "$mode" == uefi ]]; then
-  # A combined OVMF image (code + settings) is simplest for a throwaway boot.
-  ovmf="$(ls /usr/share/ovmf/OVMF.fd /usr/share/edk2/x64/OVMF.4m.fd /usr/share/edk2-ovmf/x64/OVMF.fd 2>/dev/null | head -1)"
-  [[ -n "$ovmf" ]] || { echo "No OVMF firmware found for UEFI test"; exit 1; }
-  firmware=(-bios "$ovmf")
+  # UEFI firmware: read-only code plus a throwaway copy of the settings store.
+  code="" vars=""
+  for c in /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd \
+           /usr/share/edk2/x64/OVMF_CODE.4m.fd /usr/share/edk2/x64/OVMF_CODE.fd; do
+    if [[ -f "$c" ]]; then
+      code="$c"
+      vars="${c/CODE/VARS}"
+      break
+    fi
+  done
+  if [[ -z "$code" || ! -f "$vars" ]]; then
+    echo "No OVMF UEFI firmware found for the UEFI test"
+    exit 1
+  fi
+  cp "$vars" "./ovmf-vars-$$.fd"
+  firmware=(-machine q35 \
+    -drive "if=pflash,format=raw,readonly=on,file=$code" \
+    -drive "if=pflash,format=raw,file=./ovmf-vars-$$.fd")
 fi
 
 : > "$log"
