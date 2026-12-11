@@ -15,10 +15,9 @@
     <font place="OnScreenDisplay"><name>Inter</name><size>10</size></font>
   </theme>
 
-  <!-- Drag a window to a screen edge to snap it; to the top to maximise. -->
+  <!-- Normal overlapping windows: no snapping to screen edges. -->
   <snapping>
-    <range>12</range>
-    <topMaximize>yes</topMaximize>
+    <range>0</range>
   </snapping>
 
   <placement>
@@ -35,9 +34,7 @@
     <keybind key="C-A-t"><action name="Execute" command="foot" /></keybind>
     <keybind key="W-l"><action name="Execute" command="dcos-lock" /></keybind>
     <keybind key="W-x"><action name="Execute" command="dcos-power" /></keybind>
-    <!-- Windows 10 style snapping -->
-    <keybind key="W-Left"><action name="SnapToEdge" direction="left" /></keybind>
-    <keybind key="W-Right"><action name="SnapToEdge" direction="right" /></keybind>
+    <!-- Window controls -->
     <keybind key="W-Up"><action name="Maximize" /></keybind>
     <keybind key="W-Down"><action name="UnMaximize" /></keybind>
     <keybind key="A-F4"><action name="Close" /></keybind>
