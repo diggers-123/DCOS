@@ -1,0 +1,62 @@
+name: Build DCOS ISO
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build dcos.iso (inside Arch Linux)
+        run: |
+          docker run --rm --privileged \
+            -v "$PWD:/src" -e OUT_DIR=/src/out \
+            archlinux:latest \
+            bash -c "pacman -Syu --noconfirm && /src/scripts/build-iso.sh"
+          sudo chown -R "$(id -u):$(id -g)" out
+          ls -lh out
+
+      - name: Install QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf
+          sudo chmod 666 /dev/kvm || true
+
+      - name: Boot test (BIOS)
+        run: LOG=boot-bios.log scripts/boot-test.sh out/dcos.iso bios
+
+      - name: Boot test (UEFI)
+        run: LOG=boot-uefi.log scripts/boot-test.sh out/dcos.iso uefi
+
+      - name: Keep boot logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-logs
+          path: boot-*.log
+          retention-days: 7
+
+      - name: Publish ISO as a pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          . profile/dcos.conf
+          tag="v${DCOS_VERSION}-build.${{ github.run_number }}"
+          gh release create "$tag" out/dcos.iso out/dcos.iso.sha256 \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "DCOS ${DCOS_VERSION} build ${{ github.run_number }} (${GITHUB_REF_NAME})" \
+            --notes "Automatic build from \`${GITHUB_REF_NAME}\` at ${GITHUB_SHA::7}. Passed BIOS and UEFI boot tests. Download dcos.iso and boot it in a virtual machine (see README)."

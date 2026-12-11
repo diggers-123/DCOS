@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Prints a short summary of this DCOS system.
+. /usr/lib/os-release
+printf '\n  %s\n' "$PRETTY_NAME"
+printf '  Kernel:   %s\n' "$(uname -r)"
+printf '  Host:     %s\n' "$(cat /etc/hostname)"
+printf '  CPU:      %s\n' "$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //')"
+printf '  Memory:   %s\n' "$(free -h | awk '/^Mem:/ {print $3 " used of " $2}')"
+printf '  Uptime:   %s\n\n' "$(uptime -p)"

@@ -1,0 +1,3 @@
+out/
+boot-*.log
+ovmf-vars-*.fd
