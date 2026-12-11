@@ -1,2 +1,2 @@
 #!/bin/sh
-exec swaylock -f -C /usr/share/dcos/config/swaylock/config
+exec swaylock -f -C "$(dcos-config swaylock/config)"

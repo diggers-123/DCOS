@@ -1,0 +1,5 @@
+#!/bin/sh
+# Prints the config file to use for an app: the user's own copy if they have
+# one, otherwise the DCOS default.  Usage: dcos-config waybar/style.css
+user="${XDG_CONFIG_HOME:-$HOME/.config}/$1"
+[ -f "$user" ] && echo "$user" || echo "/usr/share/dcos/config/$1"

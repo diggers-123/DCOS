@@ -1,0 +1,5 @@
+#!/bin/sh
+# DCOS terminal: foot with the DCOS look (a ~/.config/foot/foot.ini wins).
+cfg=/usr/share/dcos/config/foot/foot.ini
+[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/foot/foot.ini" ] && cfg="${XDG_CONFIG_HOME:-$HOME/.config}/foot/foot.ini"
+exec foot -c "$cfg" "$@"

@@ -33,7 +33,7 @@
     "tooltip-format-wifi": "{essid} ({signalStrength}%)",
     "tooltip-format-ethernet": "Wired: {ipaddr}",
     "tooltip-format-disconnected": "Not connected",
-    "on-click": "foot -T 'Wi-Fi' iwctl"
+    "on-click": "dcos-terminal -T Wi-Fi iwctl"
   },
 
   "pulseaudio": {

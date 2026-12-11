@@ -1,5 +1,10 @@
-# Started with the DCOS desktop.
+# Started with the DCOS desktop. Apps are pointed at DCOS settings directly,
+# and dcos-config prefers your own copy in ~/.config if you make one.
 swaybg -i /usr/share/dcos/wallpapers/dcos-4k.png -m fill >/dev/null 2>&1 &
-waybar >/dev/null 2>&1 &
-mako >/dev/null 2>&1 &
+waybar -c "$(dcos-config waybar/config.jsonc)" -s "$(dcos-config waybar/style.css)" >/dev/null 2>&1 &
+mako --config "$(dcos-config mako/config)" >/dev/null 2>&1 &
 (sleep 2; notify-send -a DCOS "Welcome to DCOS" "Press the DCOS button or the Super key to open Start.") &
+# Live image: open a welcome terminal with system info.
+if grep -qw archisobasedir /proc/cmdline; then
+  dcos-terminal -T "Welcome" sh -c 'fastfetch --logo none 2>/dev/null || dcos-info; exec "$SHELL"' >/dev/null 2>&1 &
+fi

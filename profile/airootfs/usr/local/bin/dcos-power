@@ -2,7 +2,7 @@
 # DCOS power menu.
 pkill -x fuzzel
 choice=$(printf 'Lock\nLog out\nRestart\nShut down\n' |
-  fuzzel --dmenu --prompt "  Power  " --lines 4 --width 22 --anchor bottom-right --x-margin 0)
+  fuzzel --config "$(dcos-config fuzzel/fuzzel.ini)" --dmenu --prompt "  Power  " --lines 4 --width 22 --anchor bottom-right --x-margin 0)
 case "$choice" in
   "Lock")      dcos-lock ;;
   "Log out")   labwc --exit ;;

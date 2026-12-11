@@ -31,8 +31,8 @@
     <keybind key="Super_L" onRelease="yes"><action name="Execute" command="dcos-start" /></keybind>
     <keybind key="W-s"><action name="Execute" command="dcos-start" /></keybind>
     <!-- Apps -->
-    <keybind key="W-Return"><action name="Execute" command="foot" /></keybind>
-    <keybind key="C-A-t"><action name="Execute" command="foot" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="dcos-terminal" /></keybind>
+    <keybind key="C-A-t"><action name="Execute" command="dcos-terminal" /></keybind>
     <keybind key="W-l"><action name="Execute" command="dcos-lock" /></keybind>
     <keybind key="W-x"><action name="Execute" command="dcos-power" /></keybind>
     <!-- Windows 10 style snapping -->
