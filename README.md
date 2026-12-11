@@ -8,8 +8,8 @@ The full step-by-step plan lives in the project's "DCOS build plan" doc.
 ## Status
 
 **Phase 3: the DCOS desktop.** The live ISO boots (BIOS and UEFI) through the
-DCOS boot menu straight into the DCOS desktop: normal overlapping windows
-(Windows 10 style, no tiling or snapping), a bottom taskbar with a Start button, and
+DCOS boot menu straight into the DCOS desktop: overlapping windows with
+Windows 10 style snapping, a bottom taskbar with a Start button, and
 notifications, a lock screen and a terminal, all in DCOS colours.
 
 ### Desktop shortcuts
@@ -18,6 +18,7 @@ notifications, a lock screen and a terminal, all in DCOS colours.
 | --- | --- |
 | Super, or the DCOS button | Start menu (type to search apps) |
 | Super + Enter | Terminal |
+| Super + Left / Right | Snap window to left / right half |
 | Super + Up / Down | Maximise / restore |
 | Alt + Tab | Switch windows |
 | Alt + F4 | Close window |
