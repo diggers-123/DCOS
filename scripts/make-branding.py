@@ -227,7 +227,7 @@ def main():
         ]
         for color, poly in bands:
             paint(img, [("+", [(x * k, y * k) for x, y in poly])], color)
-        lockup(img, 260 * k, 1000 * k, 34 * k)
+        lockup(img, 260 * k, 940 * k, 34 * k)
         img.save(OUT / f"wallpapers/{name}.png", optimize=True)
 
     print("Brand assets written to", OUT)
