@@ -10,6 +10,23 @@ The full step-by-step plan lives in the project's "DCOS build plan" doc.
 **Phase 1: first bootable image.** The ISO boots (BIOS and UEFI) to a DCOS
 terminal with the DCOS name, banner and boot menu.
 
+## Look
+
+Dark, flat and solid, with a hint of Windows 10: straight lines, angled cuts,
+a few small curves, and every corner slightly rounded. No gradients or glass.
+
+| Colour | Hex | Used for |
+| --- | --- | --- |
+| Night | `#181A2F` | Backgrounds, console background |
+| Navy | `#242E49` | Panels |
+| Slate | `#37415C` | Borders, muted shapes |
+| Crimson | `#B4182D` | Accent, selection |
+| Wine | `#54162B` | Deep accent |
+| Text | `#E6E8F0` | Text on dark |
+
+Every logo, the boot splash and the wallpapers are drawn by `scripts/make-branding.py`
+(needs Pillow) into `branding/`. Change a colour or shape there and re-run it.
+
 ## Try it in a virtual machine
 
 1. Open the repo's **Releases** page and download `dcos.iso` from the newest build.
@@ -29,6 +46,8 @@ Nothing is installed to any disk in this phase.
 | `profile/dcos.conf` | Name, version, codename, hostname |
 | `profile/airootfs/` | Files copied into the DCOS system (banner, login text, OS identity, `dcos-info`) |
 | `profile/packages.txt` | Extra packages DCOS adds |
+| `profile/syslinux/archiso_head.cfg` | Boot menu layout and colours |
+| `branding/` | Logos, boot splash, wallpapers (generated) |
 | `scripts/build-iso.sh` | Takes Arch's official live profile, applies DCOS on top, runs `mkarchiso` |
 | `scripts/boot-test.sh` | Boots the ISO in QEMU with no screen and checks it reaches the DCOS login |
 | `.github/workflows/build-iso.yml` | On every push: build, boot-test (BIOS + UEFI), publish the ISO as a pre-release |

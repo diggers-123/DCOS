@@ -1,12 +1,7 @@
 
-  ____   ____ ___  ____
- |  _ \ / ___/ _ \/ ___|
- | | | | |  | | | \___ \
- | |_| | |__| |_| |___) |
- |____/ \____\___/|____/
+  [41m      [0m   [1;97mD C O S[0m
+  [41m      [0m   [37m@DCOS_VERSION@ "@DCOS_CODENAME@"  -  live[0m
+  [45m      [0m
 
- Welcome to DCOS @DCOS_VERSION@ "@DCOS_CODENAME@" (live)
-
- This is the Phase 1 build: a bootable DCOS terminal.
- Type `dcos-info` to see system details.
+  [90mType [0m[1;97mdcos-info[0m[90m for system details.[0m
 

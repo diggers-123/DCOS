@@ -34,6 +34,20 @@ if [[ -f "$repo/profile/packages.txt" ]]; then
   sort -u -o "$build/packages.x86_64" "$build/packages.x86_64"
 fi
 
+# Brand assets: wallpapers and logos for later phases, plus the boot menu look.
+mkdir -p "$build/airootfs/usr/share/dcos"
+cp -r "$repo/branding/logo" "$repo/branding/wallpapers" "$build/airootfs/usr/share/dcos/"
+cp "$repo/branding/splash.png" "$build/syslinux/splash.png"
+cp "$repo/profile/syslinux/archiso_head.cfg" "$build/syslinux/archiso_head.cfg"
+
+# Text console in DCOS colours, set on the kernel command line so it applies
+# from the very first line of boot.
+vt_r="" vt_g="" vt_b=""
+for hex in "${DCOS_VT_COLORS[@]}"; do
+  vt_r+="0x${hex:0:2},"; vt_g+="0x${hex:2:2},"; vt_b+="0x${hex:4:2},"
+done
+vt_args="vt.default_red=${vt_r%,} vt.default_grn=${vt_g%,} vt.default_blu=${vt_b%,}"
+
 # 2. Image name, label and publisher.
 sed -i \
   -e "s/^iso_name=.*/iso_name=\"dcos\"/" \
@@ -51,8 +65,8 @@ find "$build/syslinux" "$build/grub" "$build/efiboot" -type f \( -name '*.cfg' -
   xargs -0 sed -i \
     -e 's/Arch Linux install medium/DCOS live/g' \
     -e 's/Arch Linux/DCOS/g' \
-    -e 's/archisolabel=%ARCHISO_LABEL%/& console=tty0 console=ttyS0,115200/' \
-    -e 's/archisosearchuuid=%ARCHISO_UUID%/& console=tty0 console=ttyS0,115200/'
+    -e "s/archisolabel=%ARCHISO_LABEL%/& $vt_args console=tty0 console=ttyS0,115200/" \
+    -e "s/archisosearchuuid=%ARCHISO_UUID%/& $vt_args console=tty0 console=ttyS0,115200/"
 
 # Fall straight into the default entry faster in the BIOS menu.
 sed -i 's/^TIMEOUT .*/TIMEOUT 50/' "$build/syslinux/archiso_sys.cfg" 2>/dev/null || true
