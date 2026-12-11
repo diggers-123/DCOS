@@ -203,6 +203,7 @@ def main():
     img = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     paint(img, tile_ops(56, 56, 400), CRIMSON)
     img.save(OUT / "logo/dcos-tile-512.png")
+    img.resize((64, 64), Image.LANCZOS).save(OUT / "logo/dcos-tile-64.png")
 
     # Boot menu splash (syslinux needs exactly 640x480). Menu text is drawn
     # on top of the lower part, so the logo sits in the top band.

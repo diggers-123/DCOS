@@ -1,0 +1,26 @@
+# DCOS lock screen (swaylock)
+image=/usr/share/dcos/wallpapers/dcos-4k.png
+scaling=fill
+font=Inter
+indicator-radius=70
+indicator-thickness=6
+inside-color=181A2Fe6
+inside-clear-color=181A2Fe6
+inside-ver-color=242E49e6
+inside-wrong-color=54162Be6
+ring-color=37415C
+ring-clear-color=37415C
+ring-ver-color=B4182D
+ring-wrong-color=D8263F
+key-hl-color=B4182D
+bs-hl-color=7F88A3
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+text-color=E6E8F0
+text-clear-color=E6E8F0
+text-ver-color=E6E8F0
+text-wrong-color=E6E8F0
+show-failed-attempts

@@ -1,3 +1,24 @@
 # Extra packages DCOS adds on top of the Arch live base.
 # One package name per line. Lines starting with # are ignored.
 fastfetch
+
+# Desktop (Phase 3)
+labwc
+waybar
+fuzzel
+mako
+foot
+swaybg
+swaylock
+grim
+libnotify
+brightnessctl
+pipewire
+pipewire-pulse
+wireplumber
+mesa
+inter-font
+ttf-jetbrains-mono
+ttf-nerd-fonts-symbols-mono
+papirus-icon-theme
+adwaita-cursors

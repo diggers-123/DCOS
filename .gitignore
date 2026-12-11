@@ -1,3 +1,4 @@
 out/
 boot-*.log
 ovmf-vars-*.fd
+qemu-monitor-*.sock

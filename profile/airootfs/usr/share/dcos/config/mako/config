@@ -1,0 +1,18 @@
+# DCOS notifications (mako): bottom-right, above the taskbar.
+font=Inter 11
+background-color=#242E49
+text-color=#E6E8F0
+border-color=#37415C
+border-size=1
+border-radius=3
+padding=12,14
+margin=12,12,54,12
+anchor=bottom-right
+width=360
+default-timeout=6000
+icon-path=/usr/share/icons/Papirus-Dark
+
+[urgency=high]
+background-color=#54162B
+border-color=#B4182D
+default-timeout=0

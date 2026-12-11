@@ -1,0 +1,5 @@
+# Started with the DCOS desktop.
+swaybg -i /usr/share/dcos/wallpapers/dcos-4k.png -m fill >/dev/null 2>&1 &
+waybar >/dev/null 2>&1 &
+mako >/dev/null 2>&1 &
+(sleep 2; notify-send -a DCOS "Welcome to DCOS" "Press the DCOS button or the Super key to open Start.") &

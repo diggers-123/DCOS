@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Boots dcos.iso in QEMU with no screen and checks that it reaches the DCOS login.
 # Usage: scripts/boot-test.sh path/to/dcos.iso [bios|uefi]
+# Set SCREENSHOT=out.png to also save a picture of the screen once booted.
 set -euo pipefail
 
 iso="${1:?path to dcos.iso}"
@@ -35,14 +36,31 @@ fi
 
 : > "$log"
 qemu-system-x86_64 "${accel[@]}" -m 2048 -smp 2 "${firmware[@]}" \
-  -cdrom "$iso" -boot d -display none -serial "file:$log" -no-reboot &
+  -cdrom "$iso" -boot d -display none -vga std -serial "file:$log" -no-reboot \
+  -monitor "unix:qemu-monitor-$$.sock,server,nowait" &
 qemu=$!
-trap 'kill $qemu 2>/dev/null || true' EXIT
+trap 'kill $qemu 2>/dev/null || true; rm -f "qemu-monitor-$$.sock"' EXIT
 
 for ((t = 0; t < limit; t += 5)); do
   if grep -qa "dcos login:" "$log"; then
     echo "PASS ($mode): DCOS reached the login prompt after ~${t}s"
     grep -m1 -a "DCOS " "$log" || true
+    if [[ -n "${SCREENSHOT:-}" ]]; then
+      sleep "${SCREENSHOT_DELAY:-45}"   # give the desktop time to appear
+      python3 - "qemu-monitor-$$.sock" "${SCREENSHOT%.*}.ppm" <<'PY'
+import socket, sys, time
+s = socket.socket(socket.AF_UNIX)
+s.connect(sys.argv[1])
+time.sleep(0.5)
+s.sendall(f"screendump {sys.argv[2]}\n".encode())
+time.sleep(3)
+s.close()
+PY
+      if command -v convert >/dev/null; then
+        convert "${SCREENSHOT%.*}.ppm" "$SCREENSHOT" && rm -f "${SCREENSHOT%.*}.ppm"
+      fi
+      echo "Screenshot saved: $(ls "${SCREENSHOT%.*}".* )"
+    fi
     exit 0
   fi
   kill -0 $qemu 2>/dev/null || break

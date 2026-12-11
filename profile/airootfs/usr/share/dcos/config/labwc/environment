@@ -1,0 +1,5 @@
+# Keyboard layout: UK (guess, change to suit). Layout codes: us, gb, de, fr ...
+XKB_DEFAULT_LAYOUT=gb
+XCURSOR_THEME=Adwaita
+XCURSOR_SIZE=24
+MOZ_ENABLE_WAYLAND=1

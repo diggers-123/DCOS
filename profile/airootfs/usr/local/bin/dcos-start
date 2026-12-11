@@ -1,0 +1,4 @@
+#!/bin/sh
+# DCOS Start menu. Pressing it again closes it.
+pkill -x fuzzel && exit 0
+exec fuzzel

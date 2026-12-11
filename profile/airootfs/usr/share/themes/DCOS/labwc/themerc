@@ -1,0 +1,41 @@
+# DCOS window theme for labwc: solid, flat, thin borders, crimson accents.
+border.width: 1
+padding.width: 10
+padding.height: 7
+titlebar.height: 30
+
+window.active.border.color: #37415C
+window.inactive.border.color: #242E49
+window.active.title.bg.color: #242E49
+window.inactive.title.bg.color: #181A2F
+window.active.label.text.color: #E6E8F0
+window.inactive.label.text.color: #7F88A3
+window.label.text.justify: left
+window.active.button.unpressed.image.color: #E6E8F0
+window.inactive.button.unpressed.image.color: #7F88A3
+window.button.width: 34
+window.button.spacing: 0
+window.button.hover.bg.color: #37415C
+window.button.hover.bg.corner-radius: 2
+
+menu.border.width: 1
+menu.border.color: #37415C
+menu.items.bg.color: #242E49
+menu.items.text.color: #E6E8F0
+menu.items.active.bg.color: #B4182D
+menu.items.active.text.color: #FFFFFF
+menu.items.padding.x: 10
+menu.items.padding.y: 6
+menu.separator.color: #37415C
+menu.title.bg.color: #181A2F
+
+osd.bg.color: #242E49
+osd.border.color: #37415C
+osd.border.width: 1
+osd.label.text.color: #E6E8F0
+osd.window-switcher.item.active.border.color: #B4182D
+
+snapping.overlay.region.bg.color: #B4182D33
+snapping.overlay.region.border.color: #B4182D
+snapping.overlay.edge.bg.color: #B4182D33
+snapping.overlay.edge.border.color: #B4182D

@@ -1,0 +1,56 @@
+/* DCOS taskbar: solid night-navy bar, crimson accents, barely-rounded corners. */
+* {
+  font-family: "Inter", "Symbols Nerd Font Mono", sans-serif;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: #181A2F;
+  color: #E6E8F0;
+  border-top: 1px solid #37415C;
+}
+
+tooltip {
+  background: #242E49;
+  border: 1px solid #37415C;
+  border-radius: 3px;
+}
+tooltip label { color: #E6E8F0; }
+
+#image.start {
+  padding: 0 16px;
+  background: #181A2F;
+}
+#image.start:hover { background: #242E49; }
+
+#taskbar button {
+  color: #E6E8F0;
+  background: transparent;
+  padding: 0 12px;
+  margin: 0 1px;
+  border-radius: 2px;
+  border-bottom: 2px solid transparent;
+}
+#taskbar button:hover { background: #242E49; }
+#taskbar button.active {
+  background: #242E49;
+  border-bottom: 2px solid #B4182D;
+}
+
+#tray, #network, #pulseaudio, #backlight, #battery, #clock, #custom-power {
+  padding: 0 11px;
+  color: #E6E8F0;
+}
+#network:hover, #pulseaudio:hover, #backlight:hover, #battery:hover, #clock:hover {
+  background: #242E49;
+  border-radius: 2px;
+}
+#network.disconnected, #pulseaudio.muted { color: #7F88A3; }
+#battery.warning { color: #E0BD5E; }
+#battery.critical:not(.charging) { color: #FFFFFF; background: #B4182D; }
+#clock { font-weight: 600; padding: 0 14px; }
+#custom-power { padding: 0 16px; }
+#custom-power:hover { background: #B4182D; }

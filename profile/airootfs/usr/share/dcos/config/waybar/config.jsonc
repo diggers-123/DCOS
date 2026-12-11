@@ -1,0 +1,75 @@
+// DCOS taskbar (Waybar). Copy to ~/.config/waybar/ to customise.
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 42,
+  "spacing": 0,
+
+  "modules-left": ["image#start", "wlr/taskbar"],
+  "modules-right": ["tray", "network", "pulseaudio", "backlight", "battery", "clock", "custom/power"],
+
+  "image#start": {
+    "path": "/usr/share/dcos/logo/dcos-tile-64.png",
+    "size": 22,
+    "on-click": "dcos-start",
+    "tooltip": false
+  },
+
+  "wlr/taskbar": {
+    "format": "{icon}  {title:.22}",
+    "icon-size": 20,
+    "icon-theme": "Papirus-Dark",
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close"
+  },
+
+  "tray": { "icon-size": 18, "spacing": 8 },
+
+  "network": {
+    "format-wifi": "",
+    "format-ethernet": "\uf0e8",
+    "format-disconnected": "",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "Wired: {ipaddr}",
+    "tooltip-format-disconnected": "Not connected",
+    "on-click": "foot -T 'Wi-Fi' iwctl"
+  },
+
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "\uf026 off",
+    "format-icons": { "default": ["", "", ""] },
+    "tooltip-format": "Volume {volume}%",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+
+  "backlight": {
+    "format": "",
+    "tooltip-format": "Brightness {percent}%",
+    "on-scroll-up": "brightnessctl set 5%+",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
+  "battery": {
+    "states": { "warning": 25, "critical": 10 },
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "{timeTo}"
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<big>{:%A %d %B %Y}</big>\n<tt>{calendar}</tt>"
+  },
+
+  "custom/power": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "dcos-power"
+  }
+}

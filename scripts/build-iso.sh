@@ -56,9 +56,9 @@ sed -i \
   -e "s/^iso_application=.*/iso_application=\"DCOS live\"/" \
   -e "s/^iso_version=.*/iso_version=\"$DCOS_VERSION\"/" \
   "$build/profiledef.sh"
-cat >> "$build/profiledef.sh" <<'PERMS'
-file_permissions+=(["/usr/local/bin/dcos-info"]="0:0:755")
-PERMS
+for bin in "$repo"/profile/airootfs/usr/local/bin/dcos-*; do
+  echo "file_permissions+=([\"/usr/local/bin/$(basename "$bin")\"]=\"0:0:755\")" >> "$build/profiledef.sh"
+done
 
 # 3. Boot menus say DCOS, and also print to the serial port so CI can watch boot.
 find "$build/syslinux" "$build/grub" "$build/efiboot" -type f \( -name '*.cfg' -o -name '*.conf' \) -print0 |

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Starts the DCOS desktop. DCOS defaults live in /usr/share/dcos/config;
+# anything in ~/.config/<app>/ overrides them.
+export XDG_CONFIG_DIRS="/usr/share/dcos/config:${XDG_CONFIG_DIRS:-/etc/xdg}"
+export XDG_CURRENT_DESKTOP="DCOS:wlroots"
+export XDG_SESSION_DESKTOP="dcos"
+export XDG_SESSION_TYPE="wayland"
+
+# No GPU render node (e.g. a basic virtual machine screen): draw in software.
+if [ ! -e /dev/dri/renderD128 ]; then
+  export WLR_RENDERER=pixman
+  export WLR_NO_HARDWARE_CURSORS=1
+fi
+
+exec labwc -C /usr/share/dcos/config/labwc "$@"

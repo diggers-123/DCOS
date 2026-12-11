@@ -7,8 +7,30 @@ The full step-by-step plan lives in the project's "DCOS build plan" doc.
 
 ## Status
 
-**Phase 1: first bootable image.** The ISO boots (BIOS and UEFI) to a DCOS
-terminal with the DCOS name, banner and boot menu.
+**Phase 3: the DCOS desktop.** The live ISO boots (BIOS and UEFI) through the
+DCOS boot menu straight into the DCOS desktop: overlapping windows with
+Windows 10 style snapping, a bottom taskbar with a Start button, and
+notifications, a lock screen and a terminal, all in DCOS colours.
+
+### Desktop shortcuts
+
+| Keys | Does |
+| --- | --- |
+| Super, or the DCOS button | Start menu (type to search apps) |
+| Super + Enter | Terminal |
+| Super + Left / Right | Snap window to left / right half |
+| Super + Up / Down | Maximise / restore |
+| Alt + Tab | Switch windows |
+| Alt + F4 | Close window |
+| Super + L | Lock |
+| Super + X | Power menu |
+| Print Screen | Screenshot to ~/Pictures |
+
+The desktop is built from labwc (windows), Waybar (taskbar), fuzzel (Start menu),
+mako (notifications), swaylock (lock screen) and foot (terminal). DCOS's settings for
+all of them live in `profile/airootfs/usr/share/dcos/config/`; anything you put in
+`~/.config/<app>/` overrides them. Keyboard layout defaults to UK (`gb`) in
+`config/labwc/environment`.
 
 ## Look
 
@@ -34,8 +56,8 @@ Every logo, the boot splash and the wallpapers are drawn by `scripts/make-brandi
    or [UTM](https://mac.getutm.app/) on an Apple Silicon Mac (choose *Emulate*, x86_64).
 3. Make a new VM: type *Linux / Arch Linux (64-bit)*, 2 GB memory or more, no hard disk needed yet.
    Attach `dcos.iso` as the optical drive and start it.
-4. Pick **DCOS live** in the boot menu (or wait a few seconds). You land at the DCOS terminal.
-   Try `dcos-info` or `fastfetch`.
+4. Pick **DCOS live** in the boot menu (or wait a few seconds). You land on the DCOS desktop.
+   In VirtualBox, set Display > Graphics Controller to **VMSVGA** for smooth graphics.
 
 Nothing is installed to any disk in this phase.
 
