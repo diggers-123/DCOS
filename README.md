@@ -13,7 +13,7 @@ terminal with the DCOS name, banner and boot menu.
 ## Look
 
 Dark, flat and solid, with a hint of Windows 10: straight lines, angled cuts,
-a few small curves, and every corner slightly rounded. No gradients or glass.
+very slightly softened cuts, and every corner just barely rounded. No gradients or glass.
 
 | Colour | Hex | Used for |
 | --- | --- | --- |

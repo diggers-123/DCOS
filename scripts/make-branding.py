@@ -21,8 +21,8 @@ TEXT = "#E6E8F0"      # off-white for text on dark
 
 TAN = 0.41421356      # tan(22.5deg): how much a 45deg chamfer shrinks when inset
 
-FILLET = 0.16         # tiny rounding on every corner (letter units)
-SOFT = 0.75           # bigger rounding on the angled cuts, so they read as small curves
+FILLET = 0.10         # tiny rounding on every corner (letter units)
+SOFT = 0.30           # bigger rounding on the angled cuts, so they read as small curves
 
 
 def fillet(poly, default=FILLET, steps=8):
